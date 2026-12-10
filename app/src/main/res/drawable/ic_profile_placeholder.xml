@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Background -->
+    <path
+        android:fillColor="@color/bank_blue"
+        android:pathData="M0,0h96v96h-96z" />
+
+    <!-- Head -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,24 a14,14 0 1,0 0.001,0 Z" />
+
+    <!-- Shoulders -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,84 C20,64 34,56 48,56 C62,56 76,64 76,84 Z" />
+</vector>

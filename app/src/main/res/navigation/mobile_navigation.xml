@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.test.bankdemoapp.presentation.dashboard.home.HomeFragment"
+        android:label="@string/app_name"
+        tools:layout="@layout/fragment_home">
+        <argument
+            android:name="customerId"
+            android:defaultValue="-1"
+            app:argType="integer" />
+        <action
+            android:id="@+id/actionHomeToAccountDetails"
+            app:destination="@id/accountDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountDetailsFragment"
+        android:name="com.test.bankdemoapp.presentation.dashboard.home.accountdetails.AccountDetailsFragment"
+        android:label="Account Detils"
+        tools:layout="@layout/fragment_account_details">
+
+        <!--<argument
+            android:name="accountId"
+            app:argType="string" />-->
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_pay"
+        android:name="com.test.bankdemoapp.presentation.dashboard.payments.PaymentsFragment"
+        android:label="Payments"
+        tools:layout="@layout/fragment_payments" />
+
+    <fragment
+        android:id="@+id/nav_cards"
+        android:name="com.test.bankdemoapp.presentation.dashboard.cards.CardsFragment"
+        android:label="Cards"
+        tools:layout="@layout/fragment_cards" />
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.test.bankdemoapp.presentation.dashboard.profile.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+
+
+
+</navigation>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand colors stay consistent for recognizability -->
+    <color name="bank_blue">#5FB3AE</color>
+    <color name="bank_blue_dark">#4FB4AE</color>
+
+    <!-- Dark surfaces and text -->
+    <color name="screen_background">#121212</color>
+    <color name="surface_color">#1E1E1E</color>
+    <color name="field_background">#2A2A2A</color>
+    <color name="text_primary">#F5F5F5</color>
+    <color name="text_secondary">#A0A4AB</color>
+    <color name="divider">#333333</color>
+    <color name="splash_background">#121212</color>
+
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!--<color name="blue">#1A73E8</color>
+    <color name="light_blue">#3886EB</color>-->
+    <color name="light_grey">#EFEFEF</color>
+
+    <color name="nav_selected">#1565C0</color>
+    <color name="nav_unselected">#777777</color>
+    <color name="nav_selected_indicator">#DCEBFF</color>
+
+
+    <color name="red">#D32F2F</color>
+    <color name="line">#EEF1F6</color>
+    <color name="green">#4CAF50</color>
+
+</resources>

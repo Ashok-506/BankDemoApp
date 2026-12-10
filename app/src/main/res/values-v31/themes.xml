@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.BankApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/bank_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/bank_blue</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+
+        <!-- Surfaces and text -->
+        <item name="android:colorBackground">@color/screen_background</item>
+        <item name="colorSurface">@color/surface_color</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">@color/screen_background</item>
+        <item name="android:navigationBarColor">@color/screen_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.BankApp.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_bank_logo</item>
+<!--        <item name="windowSplashScreenIconBackgroundColor">@color/bank_blue</item>-->
+        <item name="windowSplashScreenAnimationDuration">400</item>
+        <item name="postSplashScreenTheme">@style/Theme.BankApp</item>
+    </style>
+
+
+    <style name="BottomNavText" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">11sp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="CompactBottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:minHeight">56dp</item>
+        <item name="itemActiveIndicatorStyle">@null</item>
+        <item name="paddingBottomSystemWindowInsets">false</item>
+    </style>
+    <style name="ThemeOverlay.BankApp.Toolbar" parent="ThemeOverlay.Material3.ActionBar">
+        <item name="colorControlNormal">@color/white</item>
+    </style>
+    <style name="ShapeAppearance.BankApp.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>
+
