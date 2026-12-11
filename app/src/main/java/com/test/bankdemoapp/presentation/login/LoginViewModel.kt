@@ -6,8 +6,11 @@ import com.test.bankdemoapp.common.ApiError
 import com.test.bankdemoapp.common.ApiResult
 import com.test.bankdemoapp.domain.usecase.login.LoginUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -16,9 +19,17 @@ import javax.inject.Inject
 @HiltViewModel
 class LoginViewModel @Inject constructor (private val loginUseCase: LoginUseCase) : ViewModel() {
 
+    // screen state
     private val _uiState = MutableStateFlow(LoginUiState())
-
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
+
+    // One-time UI events
+    private val _events = MutableSharedFlow<LoginUiEvent>(
+        extraBufferCapacity = 1
+    )
+
+    val events: SharedFlow<LoginUiEvent> =
+        _events.asSharedFlow()
 
     fun login(username: String, password: String) {
 
@@ -49,8 +60,9 @@ class LoginViewModel @Inject constructor (private val loginUseCase: LoginUseCase
             _uiState.update {
                 it.copy(
                     isLoading = true,
-                    errorMessage = null,
-                    isLoggedIn = false
+                    usernameError = null,
+                    passwordError = null,
+                    errorMessage = null
                 )
             }
 
@@ -66,10 +78,13 @@ class LoginViewModel @Inject constructor (private val loginUseCase: LoginUseCase
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            isLoggedIn = true,
                             user = result.data
                         )
                     }
+                    // Send one-time navigation event
+                    _events.emit(
+                        LoginUiEvent.NavigateToDashboard
+                    )
                 }
 
                 is ApiResult.Error -> {
@@ -100,7 +115,6 @@ class LoginViewModel @Inject constructor (private val loginUseCase: LoginUseCase
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            isLoggedIn = false,
                             errorMessage = message
                         )
                     }

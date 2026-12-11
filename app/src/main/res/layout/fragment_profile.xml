@@ -74,7 +74,7 @@
                 android:layout_marginTop="4dp"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
-                tools:text="Customer ID: SB10293847" />
+                tools:text="" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -117,7 +117,7 @@
                         android:textColor="@color/white"
                         android:textSize="22sp"
                         android:textStyle="bold"
-                        tools:text="XXXX XXXX 4821" />
+                        tools:text="" />
 
                     <TextView
                         android:id="@+id/tvAccountType"
@@ -162,7 +162,7 @@
                                 android:layout_marginTop="2dp"
                                 android:textColor="@color/white"
                                 android:textSize="14sp"
-                                tools:text="Banjara Hills" />
+                                tools:text="" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -186,7 +186,7 @@
                                 android:layout_marginTop="2dp"
                                 android:textColor="@color/white"
                                 android:textSize="14sp"
-                                tools:text="SBIN0001234" />
+                                tools:text="" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
@@ -234,7 +234,7 @@
                         android:layout_marginTop="2dp"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
-                        tools:text="Ashok Thallapally" />
+                        tools:text="" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -251,7 +251,7 @@
                         android:layout_marginTop="2dp"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
-                        tools:text="12 March 1992" />
+                        tools:text="" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -268,7 +268,7 @@
                         android:layout_marginTop="2dp"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
-                        tools:text="ashok@example.com" />
+                        tools:text="" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -285,7 +285,7 @@
                         android:layout_marginTop="2dp"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
-                        tools:text="+91 98765 43210" />
+                        tools:text="" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

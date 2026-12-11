@@ -40,6 +40,7 @@ class LoginScreenActivity : AppCompatActivity() {
         setupInsets()
         setupListeners()
         observeLoginState()
+        observeEvents()
     }
 
     private fun setupInsets() {
@@ -87,27 +88,42 @@ class LoginScreenActivity : AppCompatActivity() {
 
                     binding.tilPassword.error = state.passwordError ?: state.errorMessage
 
-                    // Success
-                    if (state.isLoggedIn) {
-                        navigateToHome(state.user)
-                    }
-
                 }
             }
         }
 
     }
 
-    private fun navigateToHome(user: LoginUser?) {
+    private fun observeEvents() {
 
-        val customerId = user?.userid?.toIntOrNull() ?: return
+        lifecycleScope.launch {
 
-        val intent = Intent(this, DashBoardActivity::class.java).apply {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
 
-            putExtra("customer_id", customerId)
+                loginViewModel.events.collect { event ->
+
+                    when (event) {
+
+                        LoginUiEvent.NavigateToDashboard -> {
+
+                           navigateToHome()
+                        }
+                    }
+                }
+            }
         }
+    }
 
-        startActivity(intent)
-        finish()
+    private fun navigateToHome() {
+
+        val user = loginViewModel.uiState.value.user
+
+        user?.let {
+            val intent = Intent(this, DashBoardActivity::class.java).apply {
+                putExtra("customer_id", user.userid.toInt())
+            }
+            startActivity(intent)
+            finish()
+        }
     }
 }
