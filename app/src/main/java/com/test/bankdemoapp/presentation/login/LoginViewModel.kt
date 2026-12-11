@@ -26,16 +26,20 @@ class LoginViewModel @Inject constructor (private val loginUseCase: LoginUseCase
         if (_uiState.value.isLoading) return
 
         // UI-level validation
-        if (username.isBlank()) {
-            _uiState.update {
-                it.copy(errorMessage = "Enter username")
-            }
-            return
-        }
+        if (username.isBlank() || password.isBlank()) {
 
-        if (password.isBlank()) {
             _uiState.update {
-                it.copy(errorMessage = "Enter password")
+                it.copy(
+                    usernameError = if (username.isBlank()) {
+                        "Enter username"
+                    } else null,
+
+                    passwordError = if (password.isBlank()) {
+                        "Enter password"
+                    } else null,
+
+                    errorMessage = null
+                )
             }
             return
         }

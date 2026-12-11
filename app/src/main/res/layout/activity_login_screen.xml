@@ -62,7 +62,6 @@
                 android:layout_height="wrap_content"
                 android:autofillHints="username"
                 android:imeOptions="actionNext"
-                android:text="testuser"
                 android:inputType="textPersonName"
                 android:maxLines="1"
                 android:singleLine="true" />
@@ -88,7 +87,6 @@
                 android:layout_height="wrap_content"
                 android:autofillHints="password"
                 android:imeOptions="actionDone"
-                android:text="Password123"
                 android:inputType="textPassword"
                 android:maxLines="1"
                 android:singleLine="true" />

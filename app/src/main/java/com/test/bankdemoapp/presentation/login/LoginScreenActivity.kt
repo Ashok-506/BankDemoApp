@@ -83,7 +83,9 @@ class LoginScreenActivity : AppCompatActivity() {
                     binding.btnLogin.isEnabled = !state.isLoading
 
                     // Error
-                    binding.tilPassword.error = state.errorMessage.orEmpty()
+                    binding.tilUsername.error = state.usernameError
+
+                    binding.tilPassword.error = state.passwordError ?: state.errorMessage
 
                     // Success
                     if (state.isLoggedIn) {
@@ -98,8 +100,11 @@ class LoginScreenActivity : AppCompatActivity() {
 
     private fun navigateToHome(user: LoginUser?) {
 
+        val customerId = user?.userid?.toIntOrNull() ?: return
+
         val intent = Intent(this, DashBoardActivity::class.java).apply {
-            putExtra("customer_id", user?.userid?.toInt())
+
+            putExtra("customer_id", customerId)
         }
 
         startActivity(intent)
