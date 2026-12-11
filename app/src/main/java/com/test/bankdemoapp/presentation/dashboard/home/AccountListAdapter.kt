@@ -5,8 +5,8 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.test.bankdemoapp.data.remote.dashboard.BankAccount
 import com.test.bankdemoapp.databinding.ItemAccountCardBinding
+import com.test.bankdemoapp.domain.model.BankAccount
 
 class AccountListAdapter(
     private val onAccountClick: (BankAccount) -> Unit = {}

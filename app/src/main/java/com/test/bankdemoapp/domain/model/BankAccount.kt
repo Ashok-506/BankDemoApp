@@ -1,4 +1,4 @@
-package com.test.bankdemoapp.data.remote.dashboard
+package com.test.bankdemoapp.domain.model
 
 data class BankAccount(
     val accountId: String,

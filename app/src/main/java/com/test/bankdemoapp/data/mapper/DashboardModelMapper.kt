@@ -1,37 +1,39 @@
 package com.test.bankdemoapp.data.mapper
 
-import com.test.bankdemoapp.data.remote.dashboard.BankAccount
+import com.test.bankdemoapp.data.remote.dashboard.AddressModelDTO
+import com.test.bankdemoapp.data.remote.dashboard.BankAccountDTO
 import com.test.bankdemoapp.data.remote.dashboard.HomeResDTO
+import com.test.bankdemoapp.data.remote.dashboard.MockAccountData
+import com.test.bankdemoapp.domain.model.AddressModel
+import com.test.bankdemoapp.domain.model.BankAccount
 import com.test.bankdemoapp.domain.model.HomeModel
 
-fun HomeResDTO.toDomainDashboardModel(): HomeModel {
 
-    val accounts = if (accountDetails.isNullOrEmpty()) {
-        listOf(
-            BankAccount(
-                accountId = "123456",
-                accountType = "Current Account",
-                accountNumber = "12345678901234",
-                balance = "5,250.00",
-                currency = "£",
-                branch = "London",
-                ifsc = "LB00123456",
-                dob = "01 Jan 1990"
-            ),
-            BankAccount(
-                accountId = "789123",
-                accountType = "Savings Account",
-                accountNumber = "98765432105678",
-                balance = "12,750.00",
-                currency = "£",
-                branch = "Manchester",
-                ifsc = "MB0078969",
-                dob = "01 Feb 1995"
-            )
-        )
-    } else {
-        accountDetails // Or map DTO items to BankAccount if they are different classes
-    }
+fun AddressModelDTO.toDomainAddressModel(): AddressModel {
+
+    return AddressModel(
+        street = street,
+        suite = suite,
+        city = city,
+        zipcode = zipcode
+    )
+}
+
+fun BankAccountDTO.toDomainBankModel(): BankAccount {
+
+    return BankAccount(
+        accountId = accountId,
+        accountType = accountType,
+        accountNumber = accountNumber,
+        balance = balance,
+        currency = currency,
+        branch = branch,
+        ifsc = ifsc,
+        dob = dob
+    )
+}
+
+fun HomeResDTO.toDomainDashboardModel(accounts: List<BankAccountDTO>): HomeModel {
 
     return HomeModel(
         customerId = id,
@@ -39,7 +41,7 @@ fun HomeResDTO.toDomainDashboardModel(): HomeModel {
         username = username.orEmpty(),
         email = email.orEmpty(),
         phone = phone.orEmpty(),
-        address = address,
-        acctList = accounts
+        address = address.toDomainAddressModel(),
+        acctList = accounts.map { it.toDomainBankModel() }
     )
 }

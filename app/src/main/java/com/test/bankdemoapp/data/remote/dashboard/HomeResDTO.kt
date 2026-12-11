@@ -6,6 +6,6 @@ data class HomeResDTO(
     val username: String,
     val email: String,
     val phone: String,
-    val address: AddressModel,
-    val accountDetails: List<BankAccount>? = null
+    val address: AddressModelDTO,
+    val accountDetails: List<BankAccountDTO> = emptyList()
 )

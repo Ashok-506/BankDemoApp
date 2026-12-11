@@ -34,15 +34,13 @@ android {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-                proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"),
-                    "proguard-rules.pro")
-                buildConfigField(
-                    "String",
-                    "BASE_URL",
-                    "\"https://jsonplaceholder.typicode.com/\""
-                )
+                //packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"https://jsonplaceholder.typicode.com/\""
+            )
         }
     }
     compileOptions {

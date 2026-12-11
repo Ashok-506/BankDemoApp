@@ -3,8 +3,8 @@ package com.test.bankdemoapp.data.repository
 import com.test.bankdemoapp.common.ApiError
 import com.test.bankdemoapp.common.ApiResult
 import com.test.bankdemoapp.data.mapper.toDomainDashboardModel
-import com.test.bankdemoapp.data.remote.dashboard.BankAccount
 import com.test.bankdemoapp.data.remote.dashboard.HomeApi
+import com.test.bankdemoapp.data.remote.dashboard.MockAccountData
 import com.test.bankdemoapp.domain.model.HomeModel
 import com.test.bankdemoapp.domain.repository.HomeRepository
 import retrofit2.HttpException
@@ -22,7 +22,9 @@ class HomeRepoImpl @Inject constructor(private val homeApi: HomeApi) : HomeRepos
     override suspend fun getCustomerDetails(custId: Int): ApiResult<HomeModel> {
         return try {
             val response = homeApi.getCustomerDetails(custId)
-            val domainUser: HomeModel = response.toDomainDashboardModel()
+
+            val accountDTO =  MockAccountData.getAccountData()
+            val domainUser: HomeModel = response.toDomainDashboardModel(accountDTO)
 
             ApiResult.Success(domainUser)
 

@@ -85,11 +85,8 @@ class HomeFragment : Fragment() {
         accountAdapter = AccountListAdapter { clickedAccount ->
             // Handle account click
 
-            sharedAccountViewModel.setAccountData(
-                data = homeModel,
-                accountDetails = clickedAccount,
-                acctTYpe = clickedAccount.accountType,
-                screen = SharedAccountViewModel.SCREEN_ACCOUNT_DETAILS
+            sharedAccountViewModel.showAccountDetails(
+                clickedAccount.accountId
             )
             findNavController().navigate(R.id.actionHomeToAccountDetails)
 
@@ -144,7 +141,10 @@ class HomeFragment : Fragment() {
 
                         accountAdapter.submitList(state.user.acctList)
                         homeModel = state.user
-                        sharedAccountViewModel.saveMasterData(state.user)
+
+                        state.user.let { customer ->
+                            sharedAccountViewModel.saveMasterData(customer)
+                        }
                     } else {
                         binding.cardWelcome.visibility = View.GONE
                     }

@@ -1,4 +1,4 @@
-package com.test.bankdemoapp.data.remote.dashboard
+package com.test.bankdemoapp.domain.model
 
 data class AddressModel( val street: String,
                           val suite: String,
